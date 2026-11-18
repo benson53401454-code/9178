@@ -258,6 +258,55 @@ MusicSection:Toggle({
     end
 })
 
+-- 自定义音乐输入框
+local customMusicBox = MainSection:TextBox({
+    Name = "自定义音乐ID",
+    Placeholder = "输入音乐ID（如 1234567890）",
+    Default = "",
+    Callback = function(text)
+        getgenv().CustomMusicId = text
+        if getgenv().CustomMusicEnabled and text ~= "" then
+            playCustomMusic(text)
+        end
+    end
+})
+
+-- 自定义音乐播放开关
+MainSection:Toggle({
+    Name = "启用自定义音乐（循环）",
+    Default = false,
+    Callback = function(state)
+        getgenv().CustomMusicEnabled = state
+        if state then
+            if getgenv().CustomMusicId ~= "" then
+                playCustomMusic(getgenv().CustomMusicId)
+            else
+                -- 如果没有输入ID，提示用户
+                Library:Notify({
+                    Title = "提示",
+                    Content = "请先输入音乐ID",
+                    Duration = 3
+                })
+            end
+        else
+            -- 关闭自定义音乐，恢复背景音乐
+            customMusic:Stop()
+            bgMusic:Resume()
+        end
+    end
+})
+
+-- 自定义音乐音量调节
+MainSection:Slider({
+    Name = "自定义音乐音量",
+    Min = 0,
+    Max = 1,
+    Default = 0.5,
+    Callback = function(value)
+        customMusic.Volume = value
+    end
+})
+
 -- ================= 通用 Page =================
 local Page1 = Window:Page({Name = "通用", Icon = "rbxassetid://4483362458"})
 local Section1 = Page1:Section({Name = "通用功能", Side = 1})
