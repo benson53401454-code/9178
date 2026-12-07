@@ -179,7 +179,7 @@ end
 -- ============================================================
 --  DBD_DIA - LocalPlayer Animations Only (FIXED)
 -- ============================================================
-local AUDIO_URL_BGS  = "https://raw.githubusercontent.com/UNYAR1N/DBD_DIA/main/bdbdiamusic.mp3"
+local AUDIO_URL_BGS  = "rbxassetid://102518604969857"
 local AUDIO_URL_MANS = "https://raw.githubusercontent.com/UNYAR1N/DBD_DIA/main/Kobe%20Bryant%20MAN%20Sound%20Effect.mp3"
 local AUDIO_URL_WCIS = "https://raw.githubusercontent.com/UNYAR1N/DBD_DIA/main/Kobe%20Bryant%20What%20Can%20I%20Say%20Sound%20Effect.mp3"
 local AUDIO_URL_LAU  = "https://raw.githubusercontent.com/UNYAR1N/DBD_DIA/main/kobe-bryant-laughing-made-with-Voicemod.mp3"
